@@ -1,0 +1,9 @@
+[project]
+name = "course-project-probability-and-statistics-ufrj"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "pandera>=0.36.0",
+]
