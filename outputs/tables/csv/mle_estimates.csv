@@ -1,0 +1,11 @@
+client,variable,model,n,shape,rate,mean,variance,probability,trials
+client10,download_mbps,Gamma,664,1.3011657810820436,0.005613523072701349,,,,
+client10,upload_mbps,Gamma,664,9.935464577396342,0.2660253432417665,,,,
+client10,rtt_download_ms,Normal,664,,,87.20242620481926,10680.20352264817,,
+client10,rtt_upload_ms,Normal,664,,,67.73092620481927,8774.737895535218,,
+client10,loss_percent,Binomial,664,,,,,0.014781626506024097,1000.0
+client13,download_mbps,Gamma,644,348.78168170030875,0.5872406247673183,,,,
+client13,upload_mbps,Gamma,644,173.13474869752295,0.5873662624978716,,,,
+client13,rtt_download_ms,Normal,644,,,11.747787267080744,31.942033763750914,,
+client13,rtt_upload_ms,Normal,644,,,12.986380434782594,24.909426443778717,,
+client13,loss_percent,Binomial,644,,,,,0.05336490683229814,1000.0

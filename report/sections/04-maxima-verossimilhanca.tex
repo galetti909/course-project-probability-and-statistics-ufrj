@@ -1,0 +1,135 @@
+\section{Máxima verossimilhança}
+\label{sec:mle}
+
+\subsection{Estimadores}
+
+Para estimar os parâmetros dos modelos selecionados na Seção~\ref{sec:eda}.6, utilizamos o método da máxima verossimilhança, considerando as observações de cada cliente como independentes e identicamente distribuídas (IID). O método consiste em determinar os valores dos parâmetros que maximizam a verossimilhança dos dados observados, sendo equivalente à maximização da log-verossimilhança $\ell(\theta) = \sum_i \log f(x_i \mid \theta)$.
+
+\paragraph{Normal (RTT).} Para $r_i \sim \mathcal{N}(\mu, \sigma^2)$,
+\begin{equation}
+  \ell(\mu, \sigma^2) = -\frac{n}{2}\log(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^{n}(r_i - \mu)^2 .
+\end{equation}
+Igualando a zero as derivadas em relação a $\mu$ e a $\sigma^2$, obtêm-se a média amostral e a variância com divisor $n$:
+\begin{equation}
+  \hat\mu_{\mathrm{MLE}} = \bar r = \frac{1}{n}\sum_{i=1}^{n} r_i,
+  \qquad
+  \hat\sigma^2_{\mathrm{MLE}} = \frac{1}{n}\sum_{i=1}^{n}(r_i - \bar r)^2 .
+\end{equation}
+
+\paragraph{Gamma (throughput).} Na parametrização forma-taxa usada no enunciado, $f(y \mid k, \beta) = \beta^k y^{k-1} e^{-\beta y} / \Gamma(k)$, e
+\begin{equation}
+  \ell(k, \beta) = nk\log\beta - n\log\Gamma(k) + (k-1)\sum_{i=1}^{n}\log y_i - \beta\sum_{i=1}^{n} y_i .
+\end{equation}
+A derivada em $\beta$ dá $nk/\beta - \sum_i y_i = 0$, ou seja, $\hat\beta = k/\bar y$ para qualquer $k$. Substituindo na derivada em $k$, que é $n\log\beta - n\psi(k) + \sum_i \log y_i$ (com $\psi$ a função digama), chega-se à equação
+\begin{equation}
+  \label{eq:gamma-shape}
+  \log\hat k - \psi(\hat k) = \log\bar y - \overline{\log y},
+  \qquad
+  \hat\beta_{\mathrm{MLE}} = \frac{\hat k}{\bar y}.
+\end{equation}
+Nessa expressão, a média dos logaritmos corresponde à média amostral de $\log(y_i)$. Como a equação para o parâmetro de forma $k$ não possui solução analítica fechada, utilizamos o método numérico de Brent sobre $\log(k)$ para determinar sua estimativa e, a partir dela, calculamos a estimativa do parâmetro de taxa $\beta$.
+
+\paragraph{Binomial (perda).} Com $n_t = 1000$ pacotes por teste, a perda em percentual $\ell_t$ é convertida na contagem equivalente $x_t = \mathrm{round}(n_t\,\ell_t / 100)$, e
+\begin{equation}
+  \ell(p) = \sum_{t=1}^{n}\left[x_t\log p + (n_t - x_t)\log(1-p)\right] + \text{constante}
+  \quad\Longrightarrow\quad
+  \hat p_{\mathrm{MLE}} = \frac{\sum_t x_t}{\sum_t n_t} = \frac{x_{\mathrm{tot}}}{n_{\mathrm{tot}}} .
+\end{equation}
+
+\subsection{Estimativas}
+
+A Tabela~\ref{tab:mle} apresenta as estimativas de máxima verossimilhança obtidas a partir de todas as observações válidas de cada cliente.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Estimativas de máxima verossimilhança para os clientes 10 e 13 (throughput em Mbps, RTT em ms).}
+  \label{tab:mle}
+  % Centraliza as colunas apenas nesta tabela gerada.
+  \setlength{\tabcolsep}{5pt}
+  \let\tabularMLE\tabular
+  \def\tabular#1{\tabularMLE{@{}ccccc@{}}}
+  \tabela{mle_estimates}
+\end{table}
+
+Para a Gamma, o coeficiente de variação é $1/\sqrt{k}$. No download, os modelos ajustados aos clientes 10 ($\hat k = 1{,}301$) e 13 ($\hat k = 348{,}8$) apresentam coeficientes de 87,7\% e 5,4\%, respectivamente, em consonância com o contraste de dispersão observado na análise exploratória.
+
+Em ambos os ajustes, a média da Gamma coincide com a média amostral pela Equação~\eqref{eq:gamma-shape}. Essa propriedade não garante que o modelo reproduza a forma da distribuição observada.
+
+\subsection{Avaliação do ajuste}
+
+Nas Figuras~\ref{fig:mle-download} a~\ref{fig:mle-perda}, sobrepusemos aos histogramas as funções de densidade ou de massa de probabilidade dos modelos ajustados por máxima verossimilhança.
+
+Os QQ plots complementam essa análise por meio da comparação entre os valores ordenados da amostra e os quantis teóricos do modelo ajustado, calculados nas posições $(i-0{,}5)/n$. A proximidade dos pontos em relação à reta de referência $y = x$ indica concordância entre os quantis observados e teóricos, enquanto afastamentos sistemáticos dessa reta permitem identificar diferenças entre as distribuições, tanto na região central quanto nas caudas.
+
+\noindent\textbf{Throughput de download e upload}
+
+No download do cliente 10 (Figura~\ref{fig:mle-download}), a Gamma ajustada apresenta assimetria à direita e não reproduz os dois picos do histograma. O QQ plot evidencia também a discrepância na cauda superior, onde os maiores quantis teóricos ultrapassam 1.200~Mbps, embora o máximo observado seja de aproximadamente 425~Mbps.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{mle_download_mbps}
+  \caption{Throughput de download: dados e Gamma ajustada (esquerda) e QQ plot (direita).}
+  \label{fig:mle-download}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{mle_upload_mbps}
+  \caption{Throughput de upload: dados e Gamma ajustada (esquerda) e QQ plot (direita).}
+  \label{fig:mle-upload}
+\end{figure}
+
+Para o cliente 13, a principal limitação do ajuste ao throughput de download está relacionada à dispersão. Embora metade das medições esteja compreendida entre 593,6 e 597,7~Mbps, a distribuição Gamma ajustada apresenta desvio padrão de aproximadamente 31,8~Mbps, superior ao desvio padrão amostral de 22~Mbps. Essa diferença também é observada no QQ plot, no qual os quantis teóricos apresentam maior variação na região central da distribuição, enquanto os menores valores observados se encontram abaixo dos respectivos quantis teóricos.
+
+Conforme a Equação~\eqref{eq:gamma-shape}, a estimação do parâmetro de forma $k$ depende da diferença entre o logaritmo da média amostral e a média dos logaritmos das observações. A presença de valores inferiores à região de maior concentração dos dados pode aumentar essa diferença, resultando em estimativas menores do parâmetro de forma e, consequentemente, em maior dispersão relativa do modelo ajustado.
+
+Para investigar a influência dessas observações, realizamos uma análise complementar de sensibilidade, recalculando a estimativa de $k$ após retirar temporariamente os quatro testes com throughput inferior a 550~Mbps, cujos valores são de aproximadamente 133, 305, 535 e 536~Mbps. A estimativa obtida passou de aproximadamente 349, utilizando a amostra completa, para cerca de 28.000. Esse resultado evidencia a influência dessas observações sobre a estimação do parâmetro de forma, apesar de representarem uma pequena parcela da amostra. A retirada foi realizada exclusivamente para avaliar a sensibilidade do estimador, mantendo todas as observações válidas no ajuste principal.
+
+No upload de ambos os clientes, a concentração das medições perto dos maiores valores observados produz assimetria à esquerda. A Gamma não reproduz essa assimetria, como indicam os desvios nos QQ plots da Figura~\ref{fig:mle-upload}.
+
+\noindent\textbf{RTT de download e upload}
+
+No cliente 10, a distribuição Normal ajustada ao RTT de download, com média de 87,2~ms e desvio padrão de aproximadamente 103,3~ms, apresenta sua maior densidade em uma região intermediária aos dois grupos de medições identificados na análise exploratória. Entretanto, não existem observações no intervalo entre 25 e 200~ms, evidenciando a dificuldade de uma distribuição unimodal em representar a bimodalidade dos dados. Além disso, o modelo atribui uma probabilidade de aproximadamente 20\% à ocorrência de valores negativos de RTT, embora esses valores sejam fisicamente impossíveis ($\Phi(-87{,}2/103{,}3) \approx 0{,}20$). O afastamento dos pontos em relação à reta de referência no QQ plot da Figura~\ref{fig:mle-rttdown} reforça a diferença entre a distribuição ajustada e os dados observados.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{mle_rtt_download_ms}
+  \caption{RTT de download: dados e Normal ajustada (esquerda) e QQ plot (direita).}
+  \label{fig:mle-rttdown}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{mle_rtt_upload_ms}
+  \caption{RTT de upload: dados e Normal ajustada (esquerda) e QQ plot (direita).}
+  \label{fig:mle-rttup}
+\end{figure}
+
+Nas medições de upload do mesmo cliente, os histogramas e QQ plots da Figura~\ref{fig:mle-rttup} apresentam comportamento semelhante, uma vez que a distribuição Normal também não reproduz a separação entre os dois grupos de latência identificados nos dados.
+
+Para o cliente 13, os quantis observados do RTT de download apresentam maior concordância com os quantis teóricos na região central da distribuição, embora existam diferenças nas caudas. Enquanto os menores valores observados se encontram próximos de 7~ms, o modelo atribui probabilidade também a valores negativos. Na cauda superior, as medições de aproximadamente 80 e 117~ms excedem os respectivos quantis teóricos, indicando que a distribuição ajustada não representa adequadamente essas observações extremas.
+
+Nas medições de upload do cliente 13, os afastamentos observados no QQ plot da Figura~\ref{fig:mle-rttup} também indicam diferenças entre os dados e a distribuição Normal ajustada, tanto na região central quanto nos valores extremos.
+
+\noindent\textbf{Perda de pacotes}
+
+A comparação entre as distribuições observadas e as distribuições Binomiais ajustadas evidencia um problema de sobredispersão, caracterizado pela existência de uma variância amostral superior à prevista pelo modelo probabilístico.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{mle_loss_percent}
+  \caption{Perda de pacotes, em pacotes perdidos a cada 1000: dados e Binomial ajustada (esquerda) e QQ plot (direita).}
+  \label{fig:mle-perda}
+\end{figure}
+
+Para a distribuição Binomial, a variância das contagens, $n_t\hat p(1-\hat p)$, resulta em valores de 14,6 e 50,5 para os clientes 10 e 13, respectivamente. Entretanto, as variâncias amostrais das contagens equivalentes são de aproximadamente 829 e 147, correspondendo a valores cerca de 57 e 2,9 vezes superiores aos previstos pelos modelos ajustados.
+
+No cliente 10, essa diferença também se manifesta na frequência de contagens iguais a zero. Conforme observado na análise exploratória, 219 dos 664 testes apresentam perda exatamente igual a zero nos dados originais. Após a conversão dos percentuais em contagens equivalentes de pacotes perdidos, esse número passa para 408 testes (61,45\%), uma vez que o arredondamento também atribui contagem zero a percentuais positivos inferiores a 0,05\%.
+
+Em contrapartida, a distribuição Binomial ajustada, com $n_t = 1000$ e $\hat p \approx 0{,}0148$, atribui à ocorrência de uma contagem igual a zero uma probabilidade de $(1-\hat p)^{1000} \approx 3{,}4 \times 10^{-7}$. A diferença entre essa probabilidade e a frequência observada evidencia a dificuldade do modelo em representar a concentração das contagens equivalentes em zero.
+
+Para o cliente 13, o modelo apresenta maior concordância com a região central da distribuição observada, embora a variância amostral também seja superior à prevista pela Binomial. Essa diferença pode ser identificada no histograma e no QQ plot da Figura~\ref{fig:mle-perda}, nos quais os dados apresentam maior dispersão do que a distribuição ajustada.
+
+A sobredispersão identificada nos dois clientes sugere limitações nas hipóteses adotadas pelo modelo, entre elas a independência das perdas e a utilização de uma probabilidade de perda constante entre os testes. Entretanto, os dados disponíveis não permitem identificar a origem dessa variabilidade, devendo-se considerar também que as contagens utilizadas na modelagem foram obtidas a partir de uma quantidade convencional de 1.000 pacotes por teste.
+
+A máxima verossimilhança identifica o melhor ajuste dentro da família escolhida. Os diagnósticos mostram quais características dos dados permanecem fora do alcance dessa família, mesmo quando o ajuste reproduz a média amostral.

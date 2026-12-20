@@ -1,0 +1,420 @@
+{
+  "exploratory_analysis": {
+    "n_tests": 7087,
+    "n_clients": 13,
+    "n_servers": 7,
+    "first_test": "2025-08-01 00:02:31+00:00",
+    "last_test": "2025-08-30 23:54:52+00:00",
+    "invalid_readings": {
+      "download_throughput_bps": 5,
+      "upload_throughput_bps": 2,
+      "rtt_download_sec": 5,
+      "rtt_upload_sec": 2,
+      "packet_loss_percent": 5
+    },
+    "tests_per_client": {
+      "client01": 476,
+      "client02": 500,
+      "client03": 534,
+      "client04": 461,
+      "client05": 482,
+      "client06": 534,
+      "client07": 540,
+      "client08": 625,
+      "client09": 498,
+      "client10": 664,
+      "client11": 489,
+      "client12": 640,
+      "client13": 644
+    },
+    "tests_per_server": {
+      "server01": 536,
+      "server02": 576,
+      "server03": 544,
+      "server04": 579,
+      "server05": 545,
+      "server06": 561,
+      "server07": 3746
+    }
+  },
+  "maximum_likelihood": {
+    "client10": {
+      "download_mbps": {
+        "shape": 1.3011657810820436,
+        "rate": 0.005613523072701349,
+        "implied_mean": 231.7912947413779
+      },
+      "upload_mbps": {
+        "shape": 9.935464577396342,
+        "rate": 0.2660253432417665,
+        "implied_mean": 37.34781226601742
+      },
+      "rtt_download_ms": {
+        "mean": 87.20242620481926,
+        "variance": 10680.20352264817
+      },
+      "rtt_upload_ms": {
+        "mean": 67.73092620481927,
+        "variance": 8774.737895535218
+      },
+      "loss_percent": {
+        "probability": 0.014781626506024097,
+        "trials": 1000
+      }
+    },
+    "client13": {
+      "download_mbps": {
+        "shape": 348.78168170030875,
+        "rate": 0.5872406247673183,
+        "implied_mean": 593.9331629832424
+      },
+      "upload_mbps": {
+        "shape": 173.13474869752295,
+        "rate": 0.5873662624978716,
+        "implied_mean": 294.76454429173197
+      },
+      "rtt_download_ms": {
+        "mean": 11.747787267080744,
+        "variance": 31.942033763750914
+      },
+      "rtt_upload_ms": {
+        "mean": 12.986380434782594,
+        "variance": 24.909426443778717
+      },
+      "loss_percent": {
+        "probability": 0.05336490683229814,
+        "trials": 1000
+      }
+    }
+  },
+  "bayesian_inference": {
+    "client10/download_mbps": {
+      "n_train": 465,
+      "n_test": 199,
+      "prior": {
+        "a": 1.4192552826336233,
+        "b": 100.0,
+        "likelihood_shape": 1.4192552826336233
+      },
+      "posterior": {
+        "a": 661.3729617072685,
+        "b": 114724.9692184451,
+        "likelihood_shape": 1.4192552826336233
+      },
+      "predictive_mean": 246.5637269465236,
+      "predictive_variance": 42992.07171366532,
+      "test_mean": 197.40929894386844,
+      "test_variance": 27250.090737686718,
+      "train_mean": 246.50531014719377,
+      "train_mean_in_unit": 246.50531014719377,
+      "mle_parameter": 0.005757503892253496,
+      "posterior_parameter_mean": 0.005764856301229106,
+      "sensitivity": {
+        "1.0": 246.19092106962466,
+        "10.0": 243.42098782830544,
+        "100.0": 220.57516675830988,
+        "1000.0": 146.50168547334135
+      }
+    },
+    "client10/upload_mbps": {
+      "n_train": 465,
+      "n_test": 199,
+      "prior": {
+        "a": 9.291647334808344,
+        "b": 100.0,
+        "likelihood_shape": 9.291647334808344
+      },
+      "posterior": {
+        "a": 4329.907658020688,
+        "b": 17471.073127800075,
+        "likelihood_shape": 9.291647334808344
+      },
+      "predictive_mean": 37.500233982443014,
+      "predictive_variance": 151.70739526958613,
+      "test_mean": 37.3260010896256,
+      "test_variance": 80.59464576440128,
+      "train_mean": 37.357146511398014,
+      "train_mean_in_unit": 37.357146511398014,
+      "mle_parameter": 0.24872476092287657,
+      "posterior_parameter_mean": 0.2478329537257167,
+      "sensitivity": {
+        "1.0": 37.491573235622475,
+        "10.0": 38.675943426947526,
+        "100.0": 48.44437721734527,
+        "1000.0": 80.11677346607514
+      }
+    },
+    "client10/rtt_download_ms": {
+      "n_train": 465,
+      "n_test": 199,
+      "prior": {
+        "mean": 50.0,
+        "variance": 10866.135306607312,
+        "noise_variance": 10866.135306607312
+      },
+      "posterior": {
+        "mean": 87.72307510729613,
+        "variance": 23.317886924050025,
+        "noise_variance": 10866.135306607312
+      },
+      "predictive_mean": 87.72307510729613,
+      "predictive_variance": 10889.45319353136,
+      "test_mean": 85.79627135678389,
+      "test_variance": 10294.64824851185,
+      "train_mean": 87.80419999999998,
+      "train_mean_in_unit": 87.80419999999998,
+      "mle_parameter": 87.80419999999998,
+      "posterior_parameter_mean": 87.72307510729613,
+      "sensitivity": {
+        "1.0": 87.72307510729613,
+        "10.0": 87.00832210526316,
+        "100.0": 81.11319115044246,
+        "1000.0": 61.99928532423208
+      }
+    },
+    "client10/rtt_upload_ms": {
+      "n_train": 465,
+      "n_test": 199,
+      "prior": {
+        "mean": 50.0,
+        "variance": 8941.451920765574,
+        "noise_variance": 8941.451920765574
+      },
+      "posterior": {
+        "mean": 68.31262231759656,
+        "variance": 19.187665066020546,
+        "noise_variance": 8941.451920765574
+      },
+      "predictive_mean": 68.31262231759656,
+      "predictive_variance": 8960.639585831594,
+      "test_mean": 66.27966331658291,
+      "test_variance": 8424.506690295162,
+      "train_mean": 68.35200430107525,
+      "train_mean_in_unit": 68.35200430107525,
+      "mle_parameter": 68.35200430107525,
+      "posterior_parameter_mean": 68.31262231759656,
+      "sensitivity": {
+        "1.0": 68.31262231759656,
+        "10.0": 67.96564631578946,
+        "100.0": 65.10386194690263,
+        "1000.0": 55.82503890784983
+      }
+    },
+    "client10/loss_percent": {
+      "n_train": 465,
+      "n_test": 199,
+      "prior": {
+        "a": 10.0,
+        "b": 990.0,
+        "trials_per_test": 1000
+      },
+      "posterior": {
+        "a": 6140.0,
+        "b": 459860.0
+      },
+      "predictive_mean": 13.17596566523605,
+      "predictive_variance": 13.030233691364343,
+      "test_mean": 18.517587939698494,
+      "test_variance": 1028.836810314197,
+      "train_mean": 13.182795698924732,
+      "train_mean_in_unit": 1.3182795698924732,
+      "mle_parameter": 0.013182795698924731,
+      "posterior_parameter_mean": 0.013175965665236052,
+      "sensitivity": {
+        "1.0": 1.3175965665236051,
+        "10.0": 1.3115789473684212,
+        "100.0": 1.2619469026548673,
+        "1000.0": 1.1010238907849828
+      }
+    },
+    "client13/download_mbps": {
+      "n_train": 451,
+      "n_test": 193,
+      "prior": {
+        "a": 307.39089594352856,
+        "b": 100.0,
+        "likelihood_shape": 307.39089594352856
+      },
+      "posterior": {
+        "a": 138940.68496647492,
+        "b": 268047.7493117009,
+        "likelihood_shape": 307.39089594352856
+      },
+      "predictive_mean": 593.030262278567,
+      "predictive_variance": 1146.636100722537,
+      "test_mean": 593.4984852306071,
+      "test_variance": 469.0522712193911,
+      "train_mean": 594.1191780747249,
+      "train_mean_in_unit": 594.1191780747249,
+      "mle_parameter": 0.517389283644479,
+      "posterior_parameter_mean": 0.5183430389669376,
+      "sensitivity": {
+        "1.0": 593.0259940524357,
+        "10.0": 583.4007577260322,
+        "100.0": 504.4423762462812,
+        "1000.0": 253.58218422584486
+      }
+    },
+    "client13/upload_mbps": {
+      "n_train": 451,
+      "n_test": 193,
+      "prior": {
+        "a": 132.48695266490694,
+        "b": 100.0,
+        "likelihood_shape": 132.48695266490694
+      },
+      "posterior": {
+        "a": 59884.10260453793,
+        "b": 132816.68192084582,
+        "likelihood_shape": 132.48695266490694
+      },
+      "predictive_mean": 293.8471235694398,
+      "predictive_variance": 653.1859165804188,
+      "test_mean": 295.9154642644019,
+      "test_variance": 121.57733063511726,
+      "train_mean": 294.27202199744085,
+      "train_mean_in_unit": 294.27202199744085,
+      "mle_parameter": 0.45021933028366223,
+      "posterior_parameter_mean": 0.4508778696958173,
+      "sensitivity": {
+        "1.0": 293.84221663903946,
+        "10.0": 290.05787835324475,
+        "100.0": 259.01394178011947,
+        "1000.0": 160.3836539771508
+      }
+    },
+    "client13/rtt_download_ms": {
+      "n_train": 451,
+      "n_test": 193,
+      "prior": {
+        "mean": 50.0,
+        "variance": 32.415902936544065,
+        "noise_variance": 32.415902936544065
+      },
+      "posterior": {
+        "mean": 11.788949115044247,
+        "variance": 0.07171659941713289,
+        "noise_variance": 32.415902936544065
+      },
+      "predictive_mean": 11.788949115044247,
+      "predictive_variance": 32.487619535961194,
+      "test_mean": 11.849585492227979,
+      "test_variance": 30.980424962705104,
+      "train_mean": 11.704223946784921,
+      "train_mean_in_unit": 11.704223946784921,
+      "mle_parameter": 11.704223946784921,
+      "posterior_parameter_mean": 11.788949115044247,
+      "sensitivity": {
+        "1.0": 11.788949115044247,
+        "10.0": 12.53493492407809,
+        "100.0": 18.6544555353902,
+        "1000.0": 38.09690213645762
+      }
+    },
+    "client13/rtt_upload_ms": {
+      "n_train": 451,
+      "n_test": 193,
+      "prior": {
+        "mean": 50.0,
+        "variance": 21.692787062462834,
+        "noise_variance": 21.692787062462834
+      },
+      "posterior": {
+        "mean": 13.041703539822992,
+        "variance": 0.04799289173111246,
+        "noise_variance": 21.692787062462834
+      },
+      "predictive_mean": 13.041703539822992,
+      "predictive_variance": 21.740779954193947,
+      "test_mean": 13.04859585492226,
+      "test_variance": 32.58935892956611,
+      "train_mean": 12.95975609756096,
+      "train_mean_in_unit": 12.95975609756096,
+      "mle_parameter": 12.95975609756096,
+      "posterior_parameter_mean": 13.041703539822992,
+      "sensitivity": {
+        "1.0": 13.041703539822992,
+        "10.0": 13.763232104121457,
+        "100.0": 19.682123411978207,
+        "1000.0": 38.48714679531357
+      }
+    },
+    "client13/loss_percent": {
+      "n_train": 451,
+      "n_test": 193,
+      "prior": {
+        "a": 10.0,
+        "b": 990.0,
+        "trials_per_test": 1000
+      },
+      "posterior": {
+        "a": 23990.0,
+        "b": 428010.0
+      },
+      "predictive_mean": 53.075221238938056,
+      "predictive_variance": 50.369321493995045,
+      "test_mean": 53.818652849740936,
+      "test_variance": 154.638816925734,
+      "train_mean": 53.170731707317074,
+      "train_mean_in_unit": 5.317073170731708,
+      "mle_parameter": 0.05317073170731707,
+      "posterior_parameter_mean": 0.053075221238938056,
+      "sensitivity": {
+        "1.0": 5.307522123893806,
+        "10.0": 5.223427331887201,
+        "100.0": 4.533575317604355,
+        "1000.0": 2.3418332184700206
+      }
+    }
+  },
+  "hypothesis_tests": {
+    "client10_vs_client13/download_mbps": {
+      "n_a": 664,
+      "n_b": 644,
+      "mean_a": 231.7912947413779,
+      "mean_b": 593.9331629832424,
+      "pooled_mean": 410.0935601448647,
+      "nuisance": 2.4308780832999783,
+      "statistic": 682.1927712940902,
+      "critical_value": 3.841458820694124,
+      "p_value": 2.2288155138311644e-150,
+      "rejects_null": true
+    },
+    "client10_vs_client13/rtt_download_ms": {
+      "n_a": 664,
+      "n_b": 644,
+      "mean_a": 87.20242620481926,
+      "mean_b": 11.747787267080744,
+      "pooled_mean": 50.051977064220175,
+      "nuisance": 5437.481505185198,
+      "statistic": 342.31056279899497,
+      "critical_value": 3.841458820694124,
+      "p_value": 2.0029775010873194e-76,
+      "rejects_null": true
+    },
+    "server01_vs_server02/download_mbps": {
+      "n_a": 536,
+      "n_b": 574,
+      "mean_a": 642.2286486070595,
+      "mean_b": 637.0720416825179,
+      "pooled_mean": 639.5620789001343,
+      "nuisance": 2.721321552650621,
+      "statistic": 0.04902525095191568,
+      "critical_value": 3.841458820694124,
+      "p_value": 0.8247681733848761,
+      "rejects_null": false
+    },
+    "server01_vs_server02/rtt_download_ms": {
+      "n_a": 536,
+      "n_b": 574,
+      "mean_a": 11.294186567164177,
+      "mean_b": 11.422548780487801,
+      "pooled_mean": 11.36056486486486,
+      "nuisance": 5.844114968898576,
+      "statistic": 0.7814646660109169,
+      "critical_value": 3.841458820694124,
+      "p_value": 0.37669356687241384,
+      "rejects_null": false
+    }
+  }
+}

@@ -1,0 +1,34 @@
+\section{Código e uso de ferramentas de IA}
+\label{sec:codigo}
+
+\subsection{Organização do código}
+
+O código desenvolvido para o projeto está disponível no repositório:
+
+\url{https://github.com/galetti909/course-project-probability-and-statistics-ufrj}
+
+Implementamos as análises em Python com NumPy, pandas, SciPy e Matplotlib. O pacote \texttt{ndt\_analysis} reúne quatro componentes:
+
+\begin{itemize}
+  \item \textbf{core:} configuração das análises, leitura, tratamento e organização dos dados.
+  \item \textbf{stats:} implementação das estatísticas descritivas, estimadores de máxima verossimilhança, modelos bayesianos e testes de hipótese.
+  \item \textbf{output:} geração e exportação dos gráficos, tabelas e resultados utilizados no relatório.
+  \item \textbf{steps:} organização e execução das etapas da análise estatística.
+\end{itemize}
+
+As análises podem ser executadas por meio do comando \texttt{python -m ndt\_analysis}, que gera as figuras e tabelas utilizadas no relatório e registra os resultados numéricos no arquivo \texttt{outputs/results.json}.
+
+\subsection{Uso de ferramentas de IA}
+
+Durante o desenvolvimento do projeto, utilizamos ferramentas de inteligência artificial, como Claude e ChatGPT, incluindo os assistentes de programação Claude Code e Codex, principalmente para as seguintes finalidades:
+
+\begin{itemize}
+  \item revisão gramatical e ortográfica do texto do relatório em português;
+  \item auxílio na implementação de funções específicas de geração das figuras, tabelas e demais mídias, bem como do próprio relatório;
+  \item busca, em bibliotecas já existentes (como NumPy, pandas, SciPy e Matplotlib), de implementações prontas para as distribuições, funções, métodos e agregações necessárias à análise;
+  \item conferência da implementação das funções matemáticas, como estimadores, verossimilhanças e atualizações bayesianas;
+  \item apoio na escrita das fórmulas matemáticas do relatório em \LaTeX;
+  \item redação dos comentários do código.
+\end{itemize}
+
+As ferramentas também tiveram um papel menor, de caráter consultivo, na elaboração das hipóteses e na validação dos resultados, servindo como apoio para discutir alternativas e verificar a coerência das conclusões. A modelagem estatística, as decisões metodológicas e a interpretação final dos resultados foram de responsabilidade dos integrantes do grupo.

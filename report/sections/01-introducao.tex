@@ -1,0 +1,18 @@
+\section{Introdução}
+
+Este relatório apresenta o projeto da disciplina Estatística e Modelos Probabilísticos, cujo objetivo é aplicar estatística descritiva, estimação por máxima verossimilhança (MLE), inferência bayesiana e testes de hipótese a um conjunto de dados real: medições de desempenho de conexões de Internet coletadas pela plataforma M-Lab com a ferramenta NDT (\textit{Network Diagnostic Tool}).
+
+Analisamos o throughput e o RTT de download e de upload e a perda de pacotes por cliente e por servidor. Selecionamos dois clientes com perfis distintos para avaliar os ajustes e as previsões dos modelos probabilísticos. Por fim, investigamos se as médias de throughput e RTT de download diferem entre os clientes e entre os servidores selecionados.
+
+Considerando os princípios de funcionamento das redes de computadores e os fatores que influenciam seu desempenho, estabelecemos algumas hipóteses iniciais para orientar a análise exploratória:
+
+\begin{itemize}
+  \item \textbf{Diferenças entre clientes e servidores:} espera-se observar variações no desempenho das conexões, uma vez que fatores como a capacidade de transmissão, as condições da rede e as rotas percorridas pelos dados podem variar de acordo com o par cliente-servidor. Além disso, espera-se encontrar uma associação entre valores elevados de RTT e menores taxas de transmissão, devido à influência da latência sobre o desempenho do protocolo TCP.
+  \item \textbf{Throughput:} por representar uma taxa de transmissão, espera-se que o throughput apresente valores positivos e uma distribuição potencialmente assimétrica, considerando as limitações de capacidade da conexão e as variações nas condições da rede durante os testes.
+  \item \textbf{RTT:} espera-se que as medições se concentrem próximas de um valor mínimo, associado principalmente ao tempo de propagação dos dados, com uma cauda à direita decorrente de possíveis atrasos adicionais, como os introduzidos pelo congestionamento e pelas filas nos equipamentos de rede.
+  \item \textbf{Perda de pacotes:} espera-se que a maioria das medições apresente percentuais de perda próximos de zero, uma vez que, em condições normais de operação, a transmissão ocorre predominantemente sem perdas. Entretanto, condições como congestionamento e instabilidade da conexão podem ocasionar episódios de perda mais elevada.
+\end{itemize}
+
+Essas hipóteses servirão como referência para a interpretação dos resultados da análise exploratória e para a avaliação da adequação dos modelos probabilísticos escolhidos.
+
+Todo o processamento foi realizado em Python, com o código organizado em um pacote que gera automaticamente as figuras e as tabelas de resultados deste relatório a partir do arquivo de dados, conforme descrito na Seção~\ref{sec:codigo}.

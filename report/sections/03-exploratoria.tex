@@ -1,0 +1,233 @@
+\section{Análise exploratória de dados}
+\label{sec:eda}
+
+\subsection{Estatísticas calculadas e escolha dos quantis}
+
+Para cada variável, calculamos por cliente e por servidor o número de observações válidas, a média e a mediana como medidas de tendência central, a variância amostral e o desvio padrão como medidas de dispersão. Dois quantis complementam essas estatísticas ao caracterizar condições de desempenho desfavorável que as medidas centrais podem ocultar.
+
+A escolha dos quantis foi realizada considerando a interpretação de cada variável no contexto do desempenho de rede:
+
+\begin{itemize}
+  \item \textbf{RTT e perda de pacotes:} utilizamos os quantis $q_{0{,}9}$ e $q_{0{,}99}$, uma vez que valores elevados de latência e perda representam condições desfavoráveis de transmissão. Esses quantis delimitam aproximadamente os 10\% e 1\% dos testes com maiores valores de RTT ou perda, respectivamente.
+  \item \textbf{Throughput:} utilizamos os quantis $q_{0{,}01}$ e $q_{0{,}1}$, pois, diferentemente do RTT e da perda, valores reduzidos de vazão representam condições de desempenho desfavorável. Dessa forma, os quantis selecionados delimitam aproximadamente os 1\% e 10\% dos testes com menores taxas de transmissão.
+\end{itemize}
+
+Considerando que o número de observações por cliente é da ordem de algumas centenas, evitamos utilizar quantis ainda mais extremos, como $q_{0{,}999}$, cuja estimação dependeria de poucas observações e seria sensível a valores atípicos.
+
+\subsection{Comparação entre clientes}
+
+As Tabelas~\ref{tab:eda-download-cliente} a~\ref{tab:eda-perda-cliente} apresentam as estatísticas descritivas das cinco variáveis para cada cliente. Para complementar essa análise e investigar em que medida as diferenças observadas estão associadas aos servidores utilizados, construímos os mapas de calor da Figura~\ref{fig:heatmaps}, que permitem comparar as medianas de throughput e RTT de download para cada par cliente-servidor.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{eda_median_heatmaps}
+  \caption{Mediana do RTT de download (esquerda) e do throughput de download (direita) para cada par cliente (C) e servidor (S).}
+  \label{fig:heatmaps}
+\end{figure}
+
+% Ajuste local das tabelas geradas, sem arredondar os dados.
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\ExplSyntaxOn
+\tl_new:N \l_eda_fonte_tl
+\seq_new:N \l_eda_titulos_seq
+\tl_new:N \l_eda_linha_tl
+\cs_new_protected:Npn \eda_ler:n #1
+  {
+    \file_get:nnN {../outputs/tables/tex/#1.tex} {} \l_eda_fonte_tl
+    % As colunas S recebem os números sem o invólucro de \num.
+    \regex_replace_all:nnN { \c{num} \cB. ([0-9.]+) \cE. } { \1 } \l_eda_fonte_tl
+    \exp_after:wN \eda_separar:w \l_eda_fonte_tl \q_stop
+  }
+\cs_new_protected:Npn \eda_separar:w #1\toprule #2\\ #3\midrule #4\bottomrule #5\q_stop
+  {
+    \seq_set_split:Nnn \l_eda_titulos_seq { & } {#2}
+    \tl_clear:N \l_eda_linha_tl
+    \seq_map_indexed_inline:Nn \l_eda_titulos_seq
+      {
+        \int_compare:nNnT {##1} > {1} { \tl_put_right:Nn \l_eda_linha_tl { & } }
+        \tl_put_right:Nn \l_eda_linha_tl { {##2} }
+      }
+    \exp_args:NV \eda_imprimir:nn \l_eda_linha_tl {#4}
+  }
+\cs_new_protected:Npn \eda_imprimir:nn #1#2
+  {
+    \begin{tabular}{@{} c c S[table-format=3.5] S[table-format=3.6]
+      S[table-format=6.4] S[table-format=3.4] *{2}{S[table-format=3.4]} @{}}
+      \toprule
+      #1 \\
+      \midrule
+      #2
+      \bottomrule
+    \end{tabular}
+  }
+\cs_set_eq:NN \tabela \eda_ler:n
+\ExplSyntaxOff
+
+\begin{table}[H]
+  \centering\small
+  \caption{Throughput de download (Mbps) por cliente.}
+  \label{tab:eda-download-cliente}
+  \tabela{eda_download_mbps_client}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \caption{Throughput de upload (Mbps) por cliente.}
+  \label{tab:eda-upload-cliente}
+  \tabela{eda_upload_mbps_client}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \caption{RTT de download (ms) por cliente.}
+  \label{tab:eda-rttdown-cliente}
+  \tabela{eda_rtt_download_ms_client}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \caption{RTT de upload (ms) por cliente.}
+  \label{tab:eda-rttup-cliente}
+  \tabela{eda_rtt_upload_ms_client}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \caption{Perda de pacotes (\%) por cliente.}
+  \label{tab:eda-perda-cliente}
+  \tabela{eda_loss_percent_client}
+\end{table}
+
+\noindent\textbf{Throughput de download e upload}
+
+A análise do throughput de download permite identificar diferentes perfis de desempenho entre os clientes. Os clientes 01, 02, 03, 04, 06, 07 e 09 apresentam medianas entre 800 e 894~Mbps, mas médias inferiores, entre 584 e 650~Mbps, acompanhadas de elevados desvios padrão. Conforme observado na Figura~\ref{fig:heatmaps}, esses clientes apresentam medianas de throughput entre aproximadamente 800 e 910~Mbps nos servidores 01, 02, 03 e 07, enquanto nos servidores 04, 05 e 06 os valores ficam próximos de 170~Mbps. A diferença entre essas faixas de desempenho ajuda a explicar a dispersão das medições de cada cliente.
+
+Os clientes 05 e 08 apresentam medianas de download próximas de 100~Mbps, embora ambos tenham registrado medições superiores a 900~Mbps, o que evidencia a diferença entre os valores centrais e os valores máximos de suas distribuições.
+
+O contraste entre os clientes 10 e 13 aparece também na cauda inferior. No cliente 10, a mediana de download é de 221,1~Mbps e o quantil $q_{0{,}01}$ cai para 12,04~Mbps, o menor entre os clientes. No cliente 13, esse quantil permanece próximo da mediana (581,6 e 596,1~Mbps, respectivamente), em consonância com o desvio padrão de 22,02~Mbps, contra 166~Mbps no cliente 10.
+
+As medições de upload apresentam diferenças semelhantes quanto à variabilidade entre os clientes. O cliente 10 registra throughput médio de 37~Mbps, enquanto o cliente 09 apresenta o menor $q_{0{,}01}$, de aproximadamente 1,75~Mbps, indicando a ocorrência de testes com taxas de transmissão reduzidas. Em contrapartida, o cliente 13 mantém um comportamento estável, com média de aproximadamente 295~Mbps e desvio padrão de 16,6~Mbps, reforçando o perfil identificado nas medições de download.
+
+\noindent\textbf{RTT de download e upload}
+
+Em 11 dos 13 clientes, a média do RTT de download é superior à mediana, indicando que as medições de maior latência exercem influência sobre a média.
+
+Para nove clientes, o quantil $q_{0{,}9}$ do RTT de download encontra-se próximo de 120~ms, enquanto, para os clientes 10 e 12, esse valor chega a aproximadamente 230~ms. Conforme observado na Figura~\ref{fig:heatmaps}, esses valores estão associados principalmente às medições realizadas com os servidores 04 a 06, indicando que a escolha do servidor está relacionada à variabilidade da latência.
+
+Os clientes 11 e 13 apresentam um comportamento diferente, caracterizado por médias e medianas próximas e valores de $q_{0{,}99}$ de download em torno de 21~ms. Nas medições de upload, esses clientes também apresentam desvios padrão inferiores aos da maioria dos demais clientes, reforçando a menor variabilidade observada no RTT.
+
+\noindent\textbf{Perda de pacotes}
+
+As estatísticas de perda de pacotes indicam que, para oito dos 13 clientes, a mediana é inferior a 0,1\%, embora os percentis 99 de vários desses clientes estejam entre 6\% e 11\%. A diferença entre essas medidas mostra que, mesmo nos clientes com baixos percentuais de perda na maior parte das medições, são observados testes com perdas elevadas, comportamento compatível com a hipótese inicial sobre a distribuição dessa variável.
+
+Entretanto, esse comportamento não é observado uniformemente entre os clientes. Os clientes 05 e 08 apresentam medianas de perda superiores às da maioria dos demais, enquanto o cliente 13 combina uma perda média de aproximadamente 5,3\% com baixa dispersão em relação aos clientes 05 e 08. Em contraste, o cliente 12 apresenta um percentil 99 de 0,28\%, indicando um perfil de perda reduzida mesmo na cauda superior da distribuição.
+
+\subsection{Comparação entre servidores}
+
+As Tabelas~\ref{tab:eda-download-servidor} a~\ref{tab:eda-perda-servidor} agrupam as medições pelo servidor de destino.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Throughput de download (Mbps) por servidor.}
+  \label{tab:eda-download-servidor}
+  \tabela{eda_download_mbps_server}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \caption{Throughput de upload (Mbps) por servidor.}
+  \label{tab:eda-upload-servidor}
+  \tabela{eda_upload_mbps_server}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \caption{RTT de download (ms) por servidor.}
+  \label{tab:eda-rttdown-servidor}
+  \tabela{eda_rtt_download_ms_server}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \caption{RTT de upload (ms) por servidor.}
+  \label{tab:eda-rttup-servidor}
+  \tabela{eda_rtt_upload_ms_server}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \caption{Perda de pacotes (\%) por servidor.}
+  \label{tab:eda-perda-servidor}
+  \tabela{eda_loss_percent_server}
+\end{table}
+
+\endgroup
+
+Os servidores 01, 02 e 03 apresentam perfis semelhantes, caracterizados por medianas de throughput de download próximas de 765~Mbps e medianas de RTT de download de aproximadamente 11~ms. Em contraste, os servidores 04, 05 e 06 apresentam medianas de throughput de download próximas de 169~Mbps e RTT mediano de aproximadamente 118,5~ms, com percentis 90 superiores a 220~ms. Esse comportamento também se reflete nas medições de upload, cujas taxas de transmissão são inferiores e os valores de RTT são superiores aos observados no primeiro grupo de servidores.
+
+As maiores medianas de RTT e as menores medianas de throughput observadas nos servidores 04 a 06 são compatíveis com a hipótese inicial de associação entre latência elevada e menor vazão. Entretanto, como outros fatores podem influenciar o desempenho das conexões, os dados não permitem atribuir exclusivamente ao RTT as diferenças observadas.
+
+Em relação à perda de pacotes, os servidores 01 a 03 apresentam medianas próximas de 1\% e percentis 99 entre 11\% e 12\%, enquanto os servidores 04 a 06 apresentam medianas iguais a zero e percentis 99 entre aproximadamente 19\% e 20\%. Essa diferença mostra que, embora o segundo grupo apresente menores valores medianos de perda, os percentis correspondentes à cauda superior de suas distribuições são maiores do que os observados no primeiro grupo.
+
+O servidor 07 concentra mais da metade das medições e combina a menor mediana de RTT de upload (5,4~ms) com um percentil 90 de RTT de download de 117~ms. Ao examinar os testes por cliente, observamos que, em parte deles, o RTT de download alcança valores semelhantes aos dos servidores 04 a 06 sem aumento correspondente no upload. Os dados não permitem identificar a causa dessa diferença entre os sentidos da transmissão.
+
+\subsection{Seleção dos clientes}
+
+Selecionamos o cliente 13 pela estabilidade das taxas de transmissão e pela pequena variação do RTT mediano entre servidores. Mesmo a perda de pacotes, superior à de vários clientes, apresenta dispersão relativamente baixa.
+
+Em contraste, o cliente 10 combina grande variabilidade de throughput, dois grupos de RTT de download em torno de 14 e 225~ms e episódios de perda elevada apesar da mediana próxima de zero. A escolha desse par permite avaliar os mesmos modelos em distribuições com diferentes graus de concentração, assimetria e heterogeneidade.
+
+\subsection{Análise gráfica}
+
+Para aprofundar a comparação entre os clientes selecionados, construímos histogramas e boxplots das cinco variáveis, apresentados nas Figuras~\ref{fig:histogramas} e~\ref{fig:boxplots}, respectivamente. Enquanto os histogramas permitem identificar características como concentração, assimetria e presença de múltiplos modos, os boxplots complementam essa análise ao evidenciar diferenças de dispersão e a ocorrência de valores extremos.
+
+Para facilitar a visualização das regiões de maior concentração das distribuições, os eixos dos histogramas foram limitados ao intervalo compreendido entre os quantis 0,005 e 0,995 de cada amostra, com a indicação do número de observações que ficaram fora desse intervalo. Essa limitação possui finalidade exclusivamente visual, uma vez que os boxplots e os cálculos estatísticos consideram todas as observações válidas.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{eda_histograms}
+  \caption{Histogramas das cinco variáveis para os clientes 10 (esquerda) e 13 (direita).}
+  \label{fig:histogramas}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{eda_boxplots}
+  \caption{Boxplots das cinco variáveis para os clientes 10 (C10) e 13 (C13).}
+  \label{fig:boxplots}
+\end{figure}
+
+A análise conjunta dos histogramas e boxplots permite identificar as seguintes características nas distribuições dos clientes selecionados:
+
+\begin{itemize}
+  \item \textbf{Throughput de download:} a distribuição do cliente 10 apresenta dois picos principais, próximos de 80~Mbps e 410~Mbps, indicando a concentração dos testes em diferentes faixas de desempenho. Esse comportamento contrasta com o observado no cliente 13, cujas medições se concentram entre 590 e 600~Mbps, com assimetria à esquerda decorrente de um pequeno número de testes com throughput inferior. Embora o cliente 13 apresente baixa dispersão na maior parte das medições, o boxplot também evidencia valores extremos, como os testes de 133 e 305~Mbps.
+  \item \textbf{Throughput de upload:} ambos os clientes apresentam distribuições assimétricas à esquerda, com concentração das medições próximas dos maiores valores observados. No cliente 10, essa concentração ocorre próxima de 46~Mbps, enquanto, no cliente 13, ocorre em torno de 300~Mbps. Os valores de menor throughput formam a cauda esquerda das distribuições, indicando a ocorrência de testes com taxas de transmissão inferiores ao comportamento predominante de cada cliente.
+  \item \textbf{RTT de download e upload:} os histogramas do cliente 10 apresentam dois grupos de medições com diferentes níveis de latência, caracterizando distribuições bimodais. No download, esses grupos concentram-se entre 5 e 25~ms e acima de 215~ms. Em contraste, as medições de download do cliente 13 concentram-se predominantemente entre 7 e 20~ms, embora sejam observados valores extremos de até 117~ms. A concentração das barras em determinados valores de RTT no histograma do cliente 13 está relacionada ao registro de parte das medições de download em milissegundos inteiros.
+  \item \textbf{Perda de pacotes:} no cliente 10, 219 dos 664 testes (32,98\%) apresentam perda exatamente igual a zero nos dados originais, enquanto os demais incluem medições de perda que chegam a 19,29\%. Essa concentração em zero, acompanhada de uma cauda à direita, caracteriza uma distribuição assimétrica e com elevada variabilidade. O cliente 13 apresenta uma distribuição mais concentrada em torno de 5,3\%, com menor dispersão em relação ao cliente 10.
+\end{itemize}
+
+Para investigar a associação entre latência e taxa de transmissão, selecionamos o RTT e o throughput de download para a construção do gráfico de dispersão da Figura~\ref{fig:scatter}. Os pontos foram diferenciados de acordo com o grupo de servidores utilizado em cada teste, permitindo relacionar os padrões observados às diferenças identificadas nas análises anteriores.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{eda_scatter_rtt_throughput}
+  \caption{RTT de download (escala logarítmica) contra throughput de download, com os testes separados entre os servidores 04 a 06 e os demais.}
+  \label{fig:scatter}
+\end{figure}
+
+No cliente 10, os testes realizados com os servidores 04 a 06 apresentam RTT superior a 200~ms e throughput inferior a 100~Mbps, formando um grupo distinto das medições realizadas em condições de menor latência. Esse comportamento também é observado em parte dos testes com o servidor 07, que registra 69 medições com RTT superior a 200~ms.
+
+Entretanto, entre os testes com RTT reduzido, observamos tanto medições com throughput próximo de 410~Mbps quanto medições com valores inferiores a 200~Mbps. Essa diferença mostra que a latência, isoladamente, não explica toda a variabilidade do throughput observada no cliente 10.
+
+No cliente 13, as medições realizadas com os diferentes grupos de servidores apresentam maior sobreposição, concentrando-se predominantemente em uma faixa de RTT reduzido e throughput elevado. Esse comportamento reforça a menor heterogeneidade identificada para esse cliente e evidencia o contraste entre os dois perfis selecionados para a modelagem estatística.
+
+\subsection{Modelos paramétricos candidatos}
+
+Considerando as distribuições observadas e as famílias propostas no enunciado, selecionamos os mesmos modelos para ambos os clientes, o que permite comparar a qualidade dos ajustes.
+
+\begin{itemize}
+  \item \textbf{Throughput de download e upload — distribuição Gamma:} a Gamma tem suporte positivo e permite variar a dispersão e a assimetria à direita, aproximando-se de uma distribuição simétrica para valores elevados do parâmetro de forma. Esperamos limitações diante dos dois picos do download do cliente 10 e da assimetria à esquerda no upload de ambos os clientes.
+  \item \textbf{RTT de download e upload — distribuição Normal:} a simetria em torno da média aproxima o comportamento central das medições do cliente 13. A Normal, contudo, admite valores negativos de RTT e possui apenas um modo, o que dificulta a representação dos dois regimes de latência do cliente 10.
+  \item \textbf{Perda de pacotes — distribuição Binomial:} o modelo descreve o número de perdas em uma quantidade fixa de transmissões independentes com probabilidade de perda $p$ constante. Como dispomos apenas dos percentuais de perda, adotamos $n_t = 1000$ pacotes por teste e arredondamos o produto dessa quantidade pela fração perdida. As contagens equivalentes são aproximações, pois desconhecemos o número efetivo de pacotes transmitidos. A variação da perda entre testes pode limitar a adequação da hipótese de probabilidade constante.
+\end{itemize}

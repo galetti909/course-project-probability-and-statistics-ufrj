@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------------
+% Idioma, fontes e página
+% ---------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\setlength{\parskip}{0.45em}
+
+% ---------------------------------------------------------------------------
+% Matemática, números e tabelas
+% ---------------------------------------------------------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{siunitx}
+\sisetup{
+  output-decimal-marker = {,},
+  group-separator = {\,},
+  group-minimum-digits = 4,
+  exponent-product = \cdot,
+}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=0.25em, topsep=0.35em}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../outputs/figures/pdf/}}
+\newcommand{\tabela}[1]{\input{../outputs/tables/tex/#1}}
+\newcommand{\preencher}[1]{\textcolor{gray}{[#1]}}
+
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\novo}{\mathrm{novo}}
+
+\title{Análise Estatística de Medições de Desempenho de Rede (M-Lab NDT)}
+
+\begin{document}
+
+\input{sections/00-capa}
+
+\tableofcontents
+\newpage
+
+\input{sections/01-introducao}
+\input{sections/02-dataset}
+\input{sections/03-exploratoria}
+\input{sections/04-maxima-verossimilhanca}
+\input{sections/05-bayesiana}
+\input{sections/06-teste-hipotese}
+\input{sections/07-conclusao}
+\input{sections/08-codigo-e-ia}
+
+\end{document}

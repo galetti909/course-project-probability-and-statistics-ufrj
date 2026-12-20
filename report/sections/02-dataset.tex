@@ -1,0 +1,34 @@
+\section{Descrição do dataset}
+\label{sec:dataset}
+
+O arquivo fornecido (\texttt{ndt\_tests\_corrigido.csv}) é um subconjunto das medições públicas do M-Lab, com \num{7087} testes NDT realizados entre 1 e 30 de agosto de 2025 (horário UTC) por 13 clientes contra 7 servidores. Cada linha é um teste e traz, além do instante de coleta e da identificação do par cliente-servidor, as cinco variáveis da Tabela~\ref{tab:variaveis}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Variáveis do dataset e unidades usadas no relatório.}
+  \label{tab:variaveis}
+  \begin{tabular}{llll}
+    \toprule
+    Coluna original & Variável & Unidade original & Unidade usada \\
+    \midrule
+    \texttt{download\_throughput\_bps} & Throughput de download & bit/s & Mbps ($10^6$ bit/s) \\
+    \texttt{upload\_throughput\_bps} & Throughput de upload & bit/s & Mbps \\
+    \texttt{rtt\_download\_sec} & RTT de download & s & ms \\
+    \texttt{rtt\_upload\_sec} & RTT de upload & s & ms \\
+    \texttt{packet\_loss\_percent} & Perda de pacotes & \% & \% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Para facilitar a interpretação dos resultados, convertemos os valores de throughput para Mbps e os valores de RTT para milissegundos. Essas conversões preservam as características das distribuições observadas, alterando apenas a escala das variáveis e dos parâmetros que dependem de suas unidades, como o parâmetro de taxa $\beta$ da distribuição Gamma, expresso em $\mathrm{Mbps}^{-1}$.
+
+Embora todos os clientes tenham realizado testes com os sete servidores, as 7.087 medições não estão distribuídas uniformemente entre os pares cliente-servidor. Enquanto o número de testes por cliente varia entre 461 e 664, os servidores 01 a 06 possuem entre 536 e 579 registros cada, e o servidor 07 concentra 3.746 testes, correspondentes a 52,9\% do dataset. Essa distribuição deve ser considerada na interpretação das estatísticas agregadas por cliente, pois os servidores mais utilizados por cada cliente possuem maior peso em seus resultados.
+
+\subsection*{Pré-processamento}
+
+Durante a inspeção inicial do conjunto de dados, não identificamos registros duplicados nem campos vazios. Entretanto, foram encontrados valores negativos em algumas das variáveis, incompatíveis com as grandezas físicas representadas, sendo interpretados como indicadores de medições inválidas. Ao todo, identificamos cinco testes com medições inválidas de download e dois com medições inválidas de upload.
+
+Como a invalidação das medições de download ou upload não implica necessariamente a invalidação das demais informações registradas no mesmo teste, optamos por considerar como ausentes apenas os valores inválidos, preservando as demais informações de cada registro. Dessa forma, as análises são realizadas utilizando todas as observações válidas disponíveis para cada variável, evitando o descarte desnecessário de dados.
+
+Também organizamos os registros em ordem cronológica de acordo com o instante de realização de cada teste, permitindo que a divisão entre os conjuntos de treino e teste, apresentada na Seção~\ref{sec:bayes}, respeite a sequência temporal das medições e reproduza um cenário de previsão de observações futuras a partir de dados anteriores.

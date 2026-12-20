@@ -1,0 +1,25 @@
+[project]
+name = "ndt-analysis"
+version = "1.0.0"
+description = "Statistical analysis of M-Lab NDT measurements: EDA, maximum likelihood, conjugate Bayesian inference and likelihood ratio tests."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]
+
+[project.scripts]
+ndt-analysis = "ndt_analysis.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"

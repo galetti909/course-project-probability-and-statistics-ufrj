@@ -1,0 +1,3 @@
+# Nome do PDF exigido no enunciado: nome_participantes_grupo.pdf
+$jobname = 'GabriellaLima_JoaoGaletti';
+$pdf_mode = 1;

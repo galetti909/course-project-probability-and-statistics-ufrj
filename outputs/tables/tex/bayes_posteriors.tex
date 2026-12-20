@@ -1,0 +1,17 @@
+\begin{tabular}{llrlll}
+\toprule
+Cliente & Variável & $n_{\mathrm{treino}}$ & Parâmetro fixo & Prior & Posterior \\
+\midrule
+client10 & Download & 465 & $k = \num{1.419}$ & $\mathrm{Gamma}(\num{1.419},\ \num{100.0})$ & $\mathrm{Gamma}(\num{661.4},\ \num{114725})$ \\
+ & Upload & 465 & $k = \num{9.292}$ & $\mathrm{Gamma}(\num{9.292},\ \num{100.0})$ & $\mathrm{Gamma}(\num{4330},\ \num{17471})$ \\
+ & RTT download & 465 & $\sigma^2 = \num{10866}$ & $\mathcal{N}(\num{50.00},\ \num{10866})$ & $\mathcal{N}(\num{87.72},\ \num{23.32})$ \\
+ & RTT upload & 465 & $\sigma^2 = \num{8941}$ & $\mathcal{N}(\num{50.00},\ \num{8941})$ & $\mathcal{N}(\num{68.31},\ \num{19.19})$ \\
+ & Perda & 465 & $n_t = 1000$ & $\mathrm{Beta}(\num{10.00},\ \num{990.0})$ & $\mathrm{Beta}(\num{6140},\ \num{459860})$ \\
+\midrule
+client13 & Download & 451 & $k = \num{307.4}$ & $\mathrm{Gamma}(\num{307.4},\ \num{100.0})$ & $\mathrm{Gamma}(\num{138941},\ \num{268048})$ \\
+ & Upload & 451 & $k = \num{132.5}$ & $\mathrm{Gamma}(\num{132.5},\ \num{100.0})$ & $\mathrm{Gamma}(\num{59884},\ \num{132817})$ \\
+ & RTT download & 451 & $\sigma^2 = \num{32.42}$ & $\mathcal{N}(\num{50.00},\ \num{32.42})$ & $\mathcal{N}(\num{11.79},\ \num{0.07172})$ \\
+ & RTT upload & 451 & $\sigma^2 = \num{21.69}$ & $\mathcal{N}(\num{50.00},\ \num{21.69})$ & $\mathcal{N}(\num{13.04},\ \num{0.04799})$ \\
+ & Perda & 451 & $n_t = 1000$ & $\mathrm{Beta}(\num{10.00},\ \num{990.0})$ & $\mathrm{Beta}(\num{23990},\ \num{428010})$ \\
+\bottomrule
+\end{tabular}

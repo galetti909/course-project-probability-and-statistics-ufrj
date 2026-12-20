@@ -1,0 +1,11 @@
+\section{Discussão e conclusão}
+
+Como prevíamos, o desempenho das conexões variou entre pares cliente-servidor. Para a maioria dos clientes, as medições com os servidores 04 a 06 combinaram maior latência e menor throughput do que as realizadas com os servidores 01 a 03. Essa associação é compatível com a hipótese inicial, mas faltam informações sobre as rotas, a capacidade das conexões e as condições da rede para isolar o efeito da latência.
+
+A comparação entre os clientes 10 e 13 mostrou que a concentração dos dados importa tanto para a qualidade do ajuste quanto a presença de grupos distintos de medições. No cliente 10, uma única distribuição unimodal não reproduziu os diferentes regimes de desempenho. No cliente 13, mesmo com taxas de transmissão estáveis na maior parte dos testes, o ajuste superestimou a dispersão do throughput de download. Na perda de pacotes, a interpretação da variabilidade observada depende ainda da convenção adotada para converter percentuais em contagens equivalentes.
+
+Com priors fracamente informativas, as estimativas bayesianas ficaram próximas às de máxima verossimilhança. O aumento do peso da prior deslocou as estimativas em direção aos valores de referência. Já na previsão, mesmo quando as médias se aproximaram das observadas, as distribuições preditivas nem sempre reproduziram a dispersão ou a forma das distribuições de teste. Avaliar apenas a média teria ocultado essas limitações das famílias escolhidas.
+
+Os testes forneceram evidências de diferenças entre as médias de throughput e RTT de download dos clientes selecionados. Para os servidores, os dados foram insuficientes para rejeitar a igualdade das médias. A seleção exploratória dos pares e a incerteza dos parâmetros estimados e depois tratados como fixos limitam a interpretação dos testes. Essa incerteza também não é plenamente incorporada às previsões bayesianas.
+
+As diferenças entre servidores e as mudanças ao longo da coleta sugerem que as medições podem não ser homogêneas. Também não podemos assegurar a independência de testes repetidos entre os mesmos pares. Uma extensão natural seria comparar previsões por grupo de servidores e avaliar se modelos de mistura representam melhor os diferentes regimes de latência.

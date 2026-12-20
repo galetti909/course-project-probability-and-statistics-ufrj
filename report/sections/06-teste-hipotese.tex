@@ -1,0 +1,107 @@
+\section{Teste de hipótese (segunda parte)}
+\label{sec:teste}
+
+\subsection{Escolha dos grupos comparados}
+
+Comparamos os clientes 10 e 13 pelo contraste entre suas distribuições (Seção~\ref{sec:eda}.4). Como caso complementar, selecionamos os servidores 01 e 02, cujas médias amostrais de download são próximas tanto no throughput (642,2 e 637,1~Mbps) quanto no RTT (11,29 e 11,42~ms).
+
+Para cada par, aplicamos os testes de razão de verossimilhança a todas as observações válidas de download, com o modelo Gamma para o throughput e o Normal para o RTT.
+
+O teste mede quanto a restrição de um parâmetro comum aos dois grupos sob $H_0$ reduz a verossimilhança máxima em relação ao modelo sob $H_1$, que permite estimar esse parâmetro separadamente para cada grupo.
+
+Denotando por $L_0$ e $L_1$ as verossimilhanças máximas sob os respectivos modelos, definimos
+\[
+  \Lambda = \frac{L_0}{L_1},
+  \qquad W = -2\log\Lambda = 2(\log L_1-\log L_0).
+\]
+
+\subsection{Throughput: modelo Gamma com forma conhecida}
+
+Seja $Y_{gi}$ o throughput do $i$-ésimo teste do grupo $g \in \{A, B\}$, com $Y_{gi} \mid \beta_g \sim \mathrm{Gamma}(k, \beta_g)$ e $k$ comum tratado como fixo. As hipóteses são $H_0: \beta_A = \beta_B = \beta$ e $H_1: \beta_A \neq \beta_B$. Como $k$ é comum, a igualdade das taxas equivale à igualdade das médias de throughput, $k/\beta_g$. Usando $\sum_i y_{gi} = n_g \bar Y_g$, a log-verossimilhança com taxas $\beta_A$ e $\beta_B$ é
+\begin{equation}
+  \log L(\beta_A, \beta_B) = \sum_{g \in \{A,B\}}\left(n_g k\log\beta_g - \beta_g n_g \bar Y_g\right) + C,
+  \qquad
+  C = \sum_{g}\sum_{i}\left[(k-1)\log y_{gi} - \log\Gamma(k)\right],
+\end{equation}
+em que $C$ não depende das taxas.
+
+\paragraph{Verossimilhança sob $H_1$.} Cada taxa é estimada com seu próprio grupo: $\partial \log L / \partial\beta_g = n_g k/\beta_g - n_g\bar Y_g = 0$ dá $\hat\beta_g = k/\bar Y_g$, e
+\begin{equation}
+  \log L_1(\hat\beta_A, \hat\beta_B) = \sum_{g} n_g k\left[\log\frac{k}{\bar Y_g} - 1\right] + C .
+\end{equation}
+
+\paragraph{Verossimilhança sob $H_0$.} Com uma única taxa, o mesmo cálculo sobre a amostra conjunta dá $\hat\beta = k/\bar Y$, com $\bar Y = (n_A\bar Y_A + n_B\bar Y_B)/n$ e $n = n_A + n_B$:
+\begin{equation}
+  \log L_0(\hat\beta) = n k\left[\log\frac{k}{\bar Y} - 1\right] + C = \sum_{g} n_g k\left[\log\frac{k}{\bar Y} - 1\right] + C .
+\end{equation}
+
+\paragraph{Estatística do teste.} Subtraindo, os termos $-1$ e a constante $C$ se cancelam:
+\begin{equation}
+  W
+  = 2k\sum_{g} n_g\left[\log\frac{k}{\bar Y_g} - \log\frac{k}{\bar Y}\right]
+  = 2k\left[n_A\log\frac{\bar Y}{\bar Y_A} + n_B\log\frac{\bar Y}{\bar Y_B}\right].
+\end{equation}
+
+\paragraph{Estimativa de $k$.} A estimação do parâmetro de forma utilizando a amostra conjunta como um único grupo pode incorporar diferenças entre as médias dos grupos à dispersão estimada. Por esse motivo, estimamos o parâmetro comum sob o modelo alternativo, permitindo que cada grupo possua sua própria taxa. Utilizamos a estimativa de máxima verossimilhança de $k$ como valor fixo na aplicação do teste. Substituindo $\hat\beta_g = k/\bar Y_g$ na log-verossimilhança e derivando em $k$, chega-se a uma equação com a mesma forma da Equação~\eqref{eq:gamma-shape}, em que o lado direito é a média, ponderada pelos tamanhos dos grupos, da estatística de cada um:
+\begin{equation}
+  \log\hat k - \psi(\hat k) = \frac{1}{n}\sum_{g} n_g\left(\log\bar Y_g - \overline{\log Y_g}\right).
+\end{equation}
+
+\subsection{RTT: modelo Normal com variância conhecida}
+
+Agora $Y_{gi} \mid \mu_g \sim \mathcal{N}(\mu_g, \sigma^2)$, com $\sigma^2$ comum tratada como fixa, e as hipóteses são $H_0: \mu_A = \mu_B = \mu$ e $H_1: \mu_A \neq \mu_B$. A log-verossimilhança é
+\begin{equation}
+  \log L(\mu_A, \mu_B) = -\frac{n}{2}\log(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_{g}\sum_{i}(Y_{gi} - \mu_g)^2 .
+\end{equation}
+
+\paragraph{Verossimilhança sob $H_1$.} O máximo ocorre em $\hat\mu_g = \bar Y_g$, e
+\begin{equation}
+  \log L_1(\hat\mu_A, \hat\mu_B) = -\frac{n}{2}\log(2\pi\sigma^2) - \frac{\mathrm{SQ}_{\mathrm{dentro}}}{2\sigma^2},
+  \qquad
+  \mathrm{SQ}_{\mathrm{dentro}} = \sum_{g}\sum_{i}(Y_{gi} - \bar Y_g)^2 .
+\end{equation}
+
+\paragraph{Verossimilhança sob $H_0$.} O máximo ocorre na média conjunta, $\hat\mu = \bar Y$, e
+\begin{equation}
+  \log L_0(\hat\mu) = -\frac{n}{2}\log(2\pi\sigma^2) - \frac{\mathrm{SQ}_{\mathrm{total}}}{2\sigma^2},
+  \qquad
+  \mathrm{SQ}_{\mathrm{total}} = \sum_{g}\sum_{i}(Y_{gi} - \bar Y)^2 .
+\end{equation}
+
+\paragraph{Estatística do teste.} Somando e subtraindo $\bar Y_g$ dentro de cada quadrado, o termo cruzado se anula e $\mathrm{SQ}_{\mathrm{total}} = \mathrm{SQ}_{\mathrm{dentro}} + \sum_g n_g(\bar Y_g - \bar Y)^2$. Logo
+\begin{equation}
+  W = \frac{\mathrm{SQ}_{\mathrm{total}} - \mathrm{SQ}_{\mathrm{dentro}}}{\sigma^2} = \frac{1}{\sigma^2}\sum_{g} n_g(\bar Y_g - \bar Y)^2 .
+\end{equation}
+Como $\bar Y_A - \bar Y = \frac{n_B}{n}(\bar Y_A - \bar Y_B)$ e $\bar Y_B - \bar Y = -\frac{n_A}{n}(\bar Y_A - \bar Y_B)$,
+\begin{equation}
+  \sum_{g} n_g(\bar Y_g - \bar Y)^2 = \frac{n_A n_B^2 + n_B n_A^2}{n^2}(\bar Y_A - \bar Y_B)^2 = \frac{n_A n_B}{n_A + n_B}(\bar Y_A - \bar Y_B)^2,
+\end{equation}
+e chega-se a
+\begin{equation}
+  W = \frac{1}{\sigma^2}\,\frac{n_A n_B}{n_A + n_B}\,(\bar Y_A - \bar Y_B)^2,
+\end{equation}
+cuja distribuição sob $H_0$ é exatamente $\chi^2_1$ quando a variância é conhecida e as demais hipóteses do modelo Normal são satisfeitas.
+
+\paragraph{Estimativa de $\sigma^2$.} Estimamos a variância comum por máxima verossimilhança, $\hat\sigma^2 = \mathrm{SQ}_{\mathrm{dentro}}/n$, utilizando a variabilidade das observações em torno das médias dos respectivos grupos. Assim, evitamos incorporar à variância comum as diferenças entre essas médias. Como a variância foi estimada e posteriormente tratada como fixa, utilizamos a distribuição qui-quadrado como referência.
+
+\subsection{Resultados}
+
+Para os testes de razão de verossimilhança, adotamos um nível de significância $\alpha = 0{,}05$. Como os modelos sob a hipótese alternativa possuem um parâmetro livre a mais do que os respectivos modelos sob a hipótese nula, utilizamos a distribuição qui-quadrado com um grau de liberdade como distribuição de referência da estatística de teste.
+
+O valor crítico correspondente ao quantil de ordem 0,95 dessa distribuição é $\chi^2_{1;\,0{,}95} = 3{,}841$. A probabilidade acumulada até esse valor é de $0{,}95$, com $0{,}05$ na cauda direita. Dessa forma, rejeitamos $H_0$ quando a estatística observada $W_{\mathrm{obs}}$ é superior a 3,841 e, caso contrário, não rejeitamos a hipótese nula. Os valores-p foram calculados como a probabilidade, sob a distribuição de referência, de obter uma estatística igual ou superior à observada, $P(\chi^2_1 \geq W_{\mathrm{obs}})$, permitindo complementar a interpretação das decisões apresentadas na Tabela~\ref{tab:testes}. Com a mesma distribuição de referência, rejeitar $H_0$ quando o valor-$p$ é inferior a $\alpha$ constitui um critério equivalente.
+
+\begin{table}[H]
+  \centering\footnotesize
+  \caption{Testes de razão de verossimilhança ($\alpha = 0{,}05$, valor crítico $\chi^2_{1;\,0,95} = 3{,}841$).}
+  \label{tab:testes}
+  \setlength{\tabcolsep}{3pt}
+  \let\tabularOriginal\tabular
+  \def\tabular#1{\tabularOriginal{@{}lcccc@{}}}
+  \tabela{hypothesis_tests}
+\end{table}
+
+Para os clientes 10 e 13, as estatísticas observadas foram de 682,2 no teste de throughput e 342,3 no teste de RTT, ambas superiores ao valor crítico de 3,841. Além disso, os respectivos valores-p são inferiores ao nível de significância adotado. Portanto, rejeitamos a hipótese nula nos dois testes, indicando evidências de diferenças entre as médias de throughput e RTT de download dos clientes selecionados, sob as hipóteses dos modelos utilizados.
+
+Na comparação entre os servidores 01 e 02, as estatísticas observadas foram de 0,04903 para o throughput e 0,7815 para o RTT, ambas inferiores ao valor crítico. Os valores-p de 0,825 e 0,377 também são superiores ao nível de significância de 5\%, de modo que não rejeitamos a hipótese nula em nenhum dos testes. Essa decisão indica que os dados não fornecem evidências estatísticas suficientes de diferenças entre as médias dos servidores selecionados, mas não demonstra que essas médias sejam iguais ou equivalentes.
+
+A interpretação dos valores-p exige cautela. As estimativas individuais dos clientes 10 e 13 (Tabela~\ref{tab:mle}) diferem tanto na forma da Gamma quanto na variância da Normal, o que põe em dúvida a hipótese de parâmetros comuns. As mudanças ao longo da coleta também podem comprometer a hipótese de observações independentes e identicamente distribuídas. Além disso, a escolha dos grupos a partir dos próprios dados confere caráter exploratório aos testes.
